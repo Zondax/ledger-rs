@@ -21,6 +21,10 @@ jobs:
         with:
           submodules: true
       - run: sudo apt-get update && sudo apt-get install -y libudev-dev libusb-1.0-0-dev protobuf-compiler
+      # The image ships Rust 1.83, which cannot build the current releases
+      # of the test dependencies (edition 2024 needs 1.85).
+      - name: Update Rust
+        run: rustup update stable && rustup default stable
       - name: show versions
         run: |
           rustup show
@@ -51,6 +55,10 @@ jobs:
         with:
           submodules: true
       - run: sudo apt-get update && sudo apt-get install -y libudev-dev libusb-1.0-0-dev protobuf-compiler
+      # The image ships Rust 1.83, which cannot build the current releases
+      # of the test dependencies (edition 2024 needs 1.85).
+      - name: Update Rust
+        run: rustup update stable && rustup default stable
       - name: show versions
         run: |
           rustup show
@@ -78,6 +86,10 @@ jobs:
         with:
           submodules: true
       - run: sudo apt-get update && sudo apt-get install -y libudev-dev libusb-1.0-0-dev protobuf-compiler
+      # The image ships Rust 1.83, which cannot build the current releases
+      # of the test dependencies (edition 2024 needs 1.85).
+      - name: Update Rust
+        run: rustup update stable && rustup default stable
 
       - name: rust cache
         uses: Swatinem/rust-cache@v1
