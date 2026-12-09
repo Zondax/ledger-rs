@@ -20,7 +20,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: true
-      - run: sudo apt-get install -y libudev-dev libusb-1.0-0-dev protobuf-compiler
+      - run: sudo apt-get update && sudo apt-get install -y libudev-dev libusb-1.0-0-dev protobuf-compiler
       - name: show versions
         run: |
           rustup show
@@ -50,7 +50,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: true
-      - run: sudo apt-get install -y libudev-dev libusb-1.0-0-dev protobuf-compiler
+      - run: sudo apt-get update && sudo apt-get install -y libudev-dev libusb-1.0-0-dev protobuf-compiler
       - name: show versions
         run: |
           rustup show
@@ -77,7 +77,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: true
-      - run: sudo apt-get install -y libudev-dev libusb-1.0-0-dev protobuf-compiler
+      - run: sudo apt-get update && sudo apt-get install -y libudev-dev libusb-1.0-0-dev protobuf-compiler
 
       - name: rust cache
         uses: Swatinem/rust-cache@v1
